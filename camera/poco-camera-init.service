@@ -1,0 +1,11 @@
+[Unit]
+Description=Ensure POCO F1 IMX363 rear camera is bound after BU64748
+After=systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'if [ ! -e /sys/bus/i2c/drivers/imx363/16-0010 ] && [ -w /sys/bus/i2c/drivers/imx363/bind ]; then sleep 2; echo 16-0010 > /sys/bus/i2c/drivers/imx363/bind || true; fi'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

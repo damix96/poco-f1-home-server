@@ -1,0 +1,109 @@
+--- a/sdm845-xiaomi-beryllium.dts
++++ b/sdm845-xiaomi-beryllium.dts
+@@ -3243,6 +3243,31 @@
+ 					bias-disable;
+ 				};
+ 			};
++			cam2_default {
++				phandle = <0x120>;
++
++				rst {
++					pins = "gpio104";
++					function = "gpio";
++					drive-strength = <0x02>;
++					bias-disable;
++				};
++
++				avdd {
++					pins = "gpio29";
++					function = "gpio";
++					drive-strength = <0x02>;
++					bias-disable;
++				};
++
++				mclk2 {
++					pins = "gpio15";
++					function = "cam_mclk";
++					drive-strength = <0x02>;
++					bias-disable;
++				};
++			};
++
+ 
+ 			sdc2-default-state {
+ 				phandle = <0xb8>;
+@@ -4327,6 +4352,13 @@
+ 
+ 				port@2 {
+ 					reg = <0x02>;
++
++					endpoint {
++						clock-lanes = <0x07>;
++						data-lanes = <0x00 0x01 0x02 0x03>;
++						remote-endpoint = <0x123>;
++						phandle = <0x124>;
++					};
+ 				};
+ 
+ 				port@3 {
+@@ -4391,6 +4423,34 @@
+ 							link-frequencies = <0x00 0x25e89700>;
+ 							remote-endpoint = <0xdd>;
+ 							phandle = <0xd2>;
++						};
++					};
++				};
++
++				camera@2d {
++					compatible = "samsung,s5k3t1";
++					reg = <0x2d>;
++					reset-gpios = <0x4e 0x68 0x01>;
++					pinctrl-names = "default";
++					pinctrl-0 = <0x120>;
++					clocks = <0xd1 0x46>;
++					clock-names = "xvclk";
++					clock-frequency = <0x16e3600>;
++					vddio-supply = <0xd8>;
++					vana-supply = <0x121>;
++					vdig-supply = <0x122>;
++					orientation = <0x00>;
++					rotation = <0x10e>;
++					status = "okay";
++
++					port {
++
++						endpoint {
++							clock-lanes = <0x01>;
++							data-lanes = <0x01 0x02 0x03 0x04>;
++							link-frequencies = <0x00 0x11e1a300>;
++							remote-endpoint = <0x124>;
++							phandle = <0x123>;
+ 						};
+ 					};
+ 				};
+@@ -6232,6 +6292,25 @@
+ 		gpio = <0xf7 0x0b 0x00>;
+ 		phandle = <0xdb>;
+ 	};
++	reg_cam2_avdd {
++		compatible = "regulator-fixed";
++		regulator-name = "cam2_avdd";
++		enable-active-high;
++		gpio = <0x4e 0x1d 0x00>;
++		phandle = <0x121>;
++	};
++
++	reg_cam2_dvdd {
++		compatible = "regulator-fixed";
++		regulator-name = "cam2_dvdd";
++		regulator-min-microvolt = <0x149970>;
++		regulator-max-microvolt = <0x149970>;
++		regulator-enable-ramp-delay = <0x87>;
++		enable-active-high;
++		gpio = <0xf7 0x09 0x00>;
++		phandle = <0x122>;
++	};
++
+ 
+ 	gpio-regulator@5 {
+ 		compatible = "regulator-fixed";

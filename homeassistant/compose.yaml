@@ -1,0 +1,14 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    stop_grace_period: 1m
+    network_mode: host
+    environment:
+      TZ: ${TZ:-UTC}
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - /run/dbus:/run/dbus:ro
+      - ./config:/config

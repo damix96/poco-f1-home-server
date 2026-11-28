@@ -1,0 +1,7 @@
+[Unit]
+Description=POCO F1 Self-Healing Wi-Fi Watchdog
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/poco-wifi-watchdog

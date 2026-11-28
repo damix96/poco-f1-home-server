@@ -1,0 +1,64 @@
+#!/bin/sh
+
+CONFIGFS=/sys/kernel/config/usb_gadget/g1
+USB_VENDORID="0x1D6B"  # Linux Foundation
+USB_PRODUCTID="0x0106" # RNDIS + MS OS_DESC
+USB_MANUF="Debian"
+USB_PRODUCT="POCO F1 Mobian"
+USB_SERIAL=$(sha256sum < /etc/machine-id | cut -d' ' -f1)
+
+setup() {
+    [ -d $CONFIGFS ] && exit 0
+    modprobe libcomposite
+    modprobe usb_f_rndis
+
+    mkdir -p $CONFIGFS
+    mkdir -p $CONFIGFS/strings/0x409
+    mkdir -p $CONFIGFS/configs/c.1
+    mkdir -p $CONFIGFS/configs/c.1/strings/0x409
+
+    echo $USB_VENDORID > $CONFIGFS/idVendor
+    echo $USB_PRODUCTID > $CONFIGFS/idProduct
+    echo 0xEF > $CONFIGFS/bDeviceClass
+    echo 0x02 > $CONFIGFS/bDeviceSubClass
+    echo 0x01 > $CONFIGFS/bDeviceProtocol
+    echo $USB_MANUF > $CONFIGFS/strings/0x409/manufacturer
+    echo $USB_PRODUCT > $CONFIGFS/strings/0x409/product
+    echo $USB_SERIAL > $CONFIGFS/strings/0x409/serialnumber
+
+    # Microsoft OS descriptors for automatic Windows RNDIS driver binding
+    echo 1 > $CONFIGFS/os_desc/use
+    echo 0xcd > $CONFIGFS/os_desc/b_vendor_code
+    echo MSFT100 > $CONFIGFS/os_desc/qw_sign
+
+    mkdir -p $CONFIGFS/functions/rndis.usb0
+    echo RNDIS > $CONFIGFS/functions/rndis.usb0/os_desc/interface.rndis/compatible_id
+    echo 5162001 > $CONFIGFS/functions/rndis.usb0/os_desc/interface.rndis/sub_compatible_id
+
+    echo "RNDIS Ethernet" > $CONFIGFS/configs/c.1/strings/0x409/configuration
+    echo 500 > $CONFIGFS/configs/c.1/MaxPower
+    ln -s $CONFIGFS/functions/rndis.usb0 $CONFIGFS/configs/c.1
+    ln -s $CONFIGFS/configs/c.1 $CONFIGFS/os_desc/c.1
+
+    UDC=$(ls /sys/class/udc | head -n 1)
+    echo "$UDC" > $CONFIGFS/UDC
+}
+
+reset() {
+    if [ -d $CONFIGFS ]; then
+        echo "" > $CONFIGFS/UDC 2>/dev/null || true
+        rm -f $CONFIGFS/os_desc/c.1
+        rm -f $CONFIGFS/configs/c.1/rndis.usb0 $CONFIGFS/configs/c.1/ncm.usb0 $CONFIGFS/configs/c.1/ecm.usb0
+        rmdir $CONFIGFS/configs/c.1/strings/0x409 2>/dev/null || true
+        rmdir $CONFIGFS/configs/c.1 2>/dev/null || true
+        rmdir $CONFIGFS/functions/rndis.usb0 $CONFIGFS/functions/ncm.usb0 $CONFIGFS/functions/ecm.usb0 2>/dev/null || true
+        rmdir $CONFIGFS/strings/0x409 2>/dev/null || true
+        rmdir $CONFIGFS 2>/dev/null || true
+    fi
+}
+
+case "$1" in
+    reset) reset ;;
+    setup) setup ;;
+    *) ;;
+esac

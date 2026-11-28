@@ -1,0 +1,16 @@
+--- a/sdm845-xiaomi-beryllium.dts
++++ b/sdm845-xiaomi-beryllium.dts
+@@ -5131,11 +5131,10 @@
+ 					};
+ 
+ 					lab {
+-						interrupts = <0x03 0xde 0x01 0x01 0x03 0xde 0x00 0x08>;
+-						interrupt-names = "sc-err", "ocp";
++						interrupts = <0x03 0xde 0x01 0x01>;
++						interrupt-names = "sc-err";
+ 						regulator-min-microvolt = <0x4630c0>;
+ 						regulator-max-microvolt = <0x5b8d80>;
+-						regulator-over-current-protection;
+ 						regulator-pull-down;
+ 						regulator-soft-start;
+ 						phandle = <0x72>;

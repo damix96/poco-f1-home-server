@@ -1,0 +1,10 @@
+[Unit]
+Description=Check POCO F1 battery charge limit every 2 minutes
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=2min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,5 @@
+# Battery charge threshold configuration for poco-charge-limit.sh
+# Valid range: 10 <= CHARGE_MIN < CHARGE_MAX <= 95
+# Changes take effect within 2 minutes without rebooting.
+CHARGE_MIN=30
+CHARGE_MAX=80

@@ -1,0 +1,14 @@
+--- a/sdm845-xiaomi-beryllium.dts
++++ b/sdm845-xiaomi-beryllium.dts
+@@ -4357,9 +4357,9 @@
+ 				#address-cells = <0x01>;
+ 				#size-cells = <0x00>;
+ 
+-				actuator@c {
++				actuator@76 {
+ 					compatible = "rohm,bu64748";
+-					reg = <0x0c>;
++					reg = <0x76>;
+ 					vcc-supply = <0xd7>;
+ 					vio-supply = <0xd8>;
+ 					status = "okay";

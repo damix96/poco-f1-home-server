@@ -1,0 +1,6 @@
+[Unit]
+Description=POCO F1 Battery Charge Limit (30%%-80%%)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/poco-charge-limit.sh

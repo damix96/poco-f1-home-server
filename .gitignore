@@ -1,0 +1,32 @@
+# Binary images & compiled kernel artifacts
+*.img
+*.ko
+*.ko.xz
+*.dtb
+*.o
+*.mod
+*.mod.c
+*.order
+*.symvers
+*.cmd
+.*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# Archives, logs, captures, secrets
+*.zip
+*.tar.gz
+*.tar.xz
+*.deb
+*.log
+*.png
+*.jpg
+*.jpeg
+.env
+.env.*
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
